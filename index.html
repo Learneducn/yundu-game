@@ -1,0 +1,75 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>云渡记 · 一梦入前朝</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f0df;color:#213d3d;font:16px/1.7 "STKaiti","KaiTi","Songti SC","SimSun",serif}#scene{position:fixed;inset:0;width:100%;height:100%;z-index:-1}main{max-width:1020px;margin:auto;padding:24px;text-align:center}h1,h2,p{margin:0}h1{font-size:clamp(44px,7vw,80px);letter-spacing:.14em;line-height:1.3}small,.tag{font:13px/2 sans-serif;letter-spacing:2px;color:#8f543a}.seal{display:inline-block;vertical-align:middle;font:16px/1.25 serif;letter-spacing:0;border:3px double #fff5dc;background:#ad402f;color:white;padding:5px;border-radius:5px;transform:rotate(6deg)}button{font:inherit;color:inherit;background:#fff9eb;border:1px solid #b7aa8b;padding:10px 18px;border-radius:6px;cursor:pointer;transition:.2s}button:hover:not(:disabled){transform:translateY(-3px);box-shadow:0 6px 15px #17323321}button:disabled{opacity:.6;cursor:default}.go{background:#a03b2c;color:#fff7e1;padding:11px 42px;letter-spacing:3px;border:4px double #f6d1a0;font-weight:bold;font-size:19px}.row,.bar{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:10px}.bar{justify-content:space-between;margin-bottom:18px}.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:26px 0 18px}.card{padding:0;overflow:hidden;border:1px solid #bcae8e;box-shadow:0 8px 24px #3f392214;position:relative}.card.on{outline:3px solid #a53f2d;outline-offset:3px}.card.on:after{content:'◆';position:absolute;top:8px;right:9px;color:white;background:#a53f2d;padding:0 6px}.card svg{display:block;width:100%}.card b{display:block;font-size:25px;letter-spacing:4px;margin-top:8px}.card small{display:block;margin-bottom:9px}.paper{background:#fffaedf5;border:1px solid #cab997;padding:22px;border-radius:8px;box-shadow:0 8px 30px #2e37261a}.intro{max-width:760px;margin:0 auto 16px;padding:14px}.layout{display:grid;grid-template-columns:240px 1fr;gap:20px;text-align:left}.hero{text-align:center;padding:12px}.hero svg{width:100%;border-radius:5px}.stats{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:12px 0}.stats span{background:#e9e6d5;padding:5px}progress{width:100%;accent-color:#36736b}.quest{width:100%;text-align:left;margin-top:9px;border-left:4px solid #537c72}.quest small{display:block;letter-spacing:0}.story{padding:14px 0}.log{border-top:1px dashed #bdab85;margin-top:16px;padding-top:10px;color:#675844;font-size:15px}h2{font-size:26px}#save{font:12px sans-serif}button:focus-visible{outline:3px solid teal}@media(max-width:680px){main{padding:14px}.cards{grid-template-columns:1fr 1fr;gap:12px;margin:15px 4px}.card svg{height:155px;object-fit:cover}.card b{font-size:20px;margin:0}.card small{margin:0}.layout{display:block}.hero svg{width:100px;float:left;margin-right:12px}.paper{padding:12px}.stats{margin:3px 0}.hero{margin-bottom:12px}.bar{margin-bottom:8px}body{font-size:15px}}
+</style>
+<svg id="scene" viewBox="0 0 1400 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="mist" x2="0" y2="1"><stop stop-color="#e1ebe3"/><stop offset=".5" stop-color="#fff4da"/><stop offset="1" stop-color="#bbd2c7"/></linearGradient><filter id="grain"><feTurbulence baseFrequency=".5" numOctaves="3" stitchTiles="stitch"/></filter><path id="bird" d="M0 0q14 -1 21 10Q28 -4 47 -5Q28 1 22 15Z"/></defs><path fill="url(#mist)" d="M0 0H1400V900H0Z"/><circle cx="1120" cy="167" r="82" fill="#e78962" opacity=".68"/><g fill="#425855"><use href="#bird" x="285" y="160"/><use href="#bird" x="348" y="129"/><use href="#bird" x="248" y="201"/></g><g id="mount"></g><path filter="url(#grain)" opacity=".1" d="M0 0H1400V900H0Z"/></svg><main id="app"></main>
+<script>
+const $=id=>document.getElementById(id)
+for(let j=0;j<4;j++){
+let d='M0 900'
+for(let i=0;i<=1400;i+=5)d+='L'+i+' '+(310+j*127+235*Math.sin(i/445)+64*Math.sin(i/59+j*4)+15*Math.sin(i/13)+6*Math.cos(i))
+$('mount').innerHTML+='<path fill="#34605f" opacity="'+(.09+j*.045)+'" d="'+d+'L1400 900Z"/>'}
+const cast=[
+['沈青禾','药铺学徒','青','玉色药囊里，竟装着你上辈子的工牌。','医术','#367b72','#b5d8bb','草药辨识','开一家不问贫富的医馆'],
+['陆行舟','镖局少主','侠','你的佩刀刻着一行小字：别让渡船离岸。','身手','#314965','#b3cada','踏雪无痕','带一支镖队走遍九州'],
+['苏晚棠','绣坊掌柜','商','欠债三百两，唯一的家当是一幅会动的江景绣。','经商','#9f4141','#f0bfac','点石成金','把绣坊开到京城'],
+['顾知微','书院先生','文','你翻开县志，发现明日的事已写在纸上。','才学','#625371','#d6c6de','过目不忘','写一本没有谎言的云渡县志']]
+function portrait(i){
+let [n,job,mark,,,c,b]=cast[i],girl=i%2===0
+return `<svg viewBox="0 0 220 234" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="220" height="234" fill="${b}"/><circle cx="110" cy="111" r="90" fill="#fff3d7" opacity=".8"/><path d="M0 178L39 123 62 159 143 147 184 96 220 132V234H0" fill="${c}" opacity=".23"/>
+<g fill="#232731">${girl?'<path d="M61 101Q62 164 23 195Q58 194 61 183L51 218H203Q166 194 159 96"/><circle cx="94" cy="45" r="31"/><circle cx="130" cy="49" r="27"/>':'<rect x="88" y="13" width="44" height="48" rx="17"/><path fill="'+c+'" d="M86 32H135L203 62 152 56 86 44Z"/>'}
+<ellipse cx="110" cy="96" rx="54" ry="62"/></g>
+<path fill="#f4c9ab" d="M93 136H127V181H93Z"/>
+<path fill="${c}" d="M14 234Q18 186 61 174L89 157 110 181 131 157 166 177Q202 189 207 234Z"/>
+<path d="M81 162L138 234H159L92 152ZM139 162L82 234H61L128 152Z" fill="#fff7dc"/>
+<path d="M148 169L96 234M71 169L103 210M37 192L52 234M183 192L168 234" stroke="#e9c277" stroke-width="3"/>
+<path fill="#ffdec3" d="M67 93Q67 66 110 64Q154 66 153 96L150 125Q146 147 110 158Q74 147 70 125Z"/>
+<path fill="#242831" d="${girl?'M61 128Q53 48 107 44Q166 36 158 146L147 98Q123 90 104 62Q104 82 73 98L62 161Z':'M62 121Q48 45 107 41Q171 43 156 126L146 92 128 67Q107 91 69 94Z'}"/>
+<path d="M77 101Q84 96 99 101M121 101Q133 96 143 101" stroke="#543731" fill="none" stroke-width="2"/>
+<g fill="#292631">${[0,1].map(k=>`<g transform="translate(${k*220} 0) scale(${k?-1:1} 1)"><path d="M76 109Q86 107 99 113Q84 111 76 109"/><ellipse cx="89" cy="114" rx="5" ry="6"/><circle cx="90" cy="112" r="1.6" fill="white"/><ellipse cx="87" cy="125" rx="9" ry="3" fill="#ed8b76" opacity=".35"/></g>`).join('')}</g>
+<path d="M103 138Q110 ${i===1?137:143} 117 138" fill="none" stroke="#b35449" stroke-width="2"/>
+<path d="M${girl?'35 48L90 68M56 58V125':'76 39H145'}" stroke="#d8a553" stroke-width="4"/>
+${girl?`<circle cx="56" cy="129" r="5" fill="${c}"/>`+Array.from({length:6},(_,k)=>`<ellipse cx="61" cy="47" rx="7" ry="12" transform="rotate(${k*60} 61 58)" fill="${i?'#e7635c':'#fffbed'}"/>`).join('')+'<circle cx="61" cy="58" r="6" fill="#f4bf55"/>':'<rect x="93" y="31" width="34" height="14" fill="#dbb36d" rx="4"/>'}
+<g transform="translate(167 221) rotate(25)">${['<path d="M0 18V-48M0 -10Q-31 -17 -20 -43Q0 -35 0 -10M0 -21Q25 -50 18 -61Q-2 -53 0 -21" fill="#82b688" stroke="#345643"/>','<rect x="-7" y="-61" width="14" height="72" fill="#1c2730"/><path stroke="#dfb464" stroke-width="6" d="M-8 -58H8M-24 -6H24"/>','<circle cy="-13" r="34" fill="#ffebcc" stroke="#d3995a" stroke-width="4"/><path d="M-23 5L13 -30M0 -16L17 -13" stroke="#774737"/><g fill="#d96b69"><circle cy="-17" r="6"/><circle cx="14" cy="-30" r="5"/><circle cx="17" cy="-13" r="4"/></g>','<rect x="-31" y="-47" width="61" height="80" fill="#364459" stroke="#c89c62"/><rect x="-23" y="-40" width="12" height="39" fill="#fff1ce"/>'][i]}</g></svg>`}
+const key='yundu.story.1',stats=cast.map(c=>c[4])
+let s=null,pick=0,available=true
+try{s=JSON.parse(localStorage.getItem(key))}catch{available=false}
+function save(){try{localStorage.setItem(key,JSON.stringify(s))}catch{available=false}}
+function select(i){pick=i;let c=cast[i]
+$('app').innerHTML=`<small>大  晟  ·  景  和  七  年</small><h1>云渡记<span class="seal">异世<br>浮生</span></h1><p>末班地铁驶入隧道。再睁眼，窗外已是千年前的江南。</p>
+<div class="cards">${cast.map(([n,j],k)=>`<button aria-pressed="${k===i}" class="card ${k===i?'on':''}" onclick="select(${k})">${portrait(k)}<b>${n}</b><small>${j} · ${stats[k]} +3</small></button>`).join('')}</div>
+<div class="paper intro"><b>${c[7]} · ${c[4]}专长</b><p>${c[3]}</p></div><div class="row"><button class="go" onclick="start()">以${c[0]}之名入梦 →</button>${s?'<button onclick="render()">回到存档</button>':''}</div>`}
+function start(){if(s&&!confirm('开始新人生将替换当前进度，确定吗？'))return
+s={i:pick,a:[1,1,1,1],xp:0,day:1,e:3,m:6,ch:0,path:[],log:['你在云渡镇醒来，枕边有一张回程车票。'],end:''};s.a[pick]+=3;update()}
+const chapters=[
+['一 · 雨夜来信','一个浑身湿透的孩子闯进门，把一封信塞给你。信上是你的笔迹：“七日后，云渡将沉入江底。”你决定先找谁？',['救治受寒的孩子','他醒来后递给你一片刻着船号的铜牌。'],['追上送信的黑衣人','黑衣人翻墙而去，落下一片刻着船号的铜牌。']],
+['二 · 空船疑云','铜牌属于一艘空粮船。账本却说，它昨日满载修堤木料入港。',['扮作木商询价','船主说漏了嘴，木料被卖给了城北赌坊。'],['对照码头旧账','两个不同的账本上竟有同一个指印，木料被人倒卖了。']],
+['三 · 暗堤','赌坊后院堆满了木料，堤坝裂缝里正往外冒浑水。守卫已经发现你了。',['以药铺义诊为掩护取证','街坊帮你拓下木料上的官印，县令连夜扣下赃物。'],['跃上屋脊，击响警钟','巡夜人闻声赶来，截住了正要转运赃物的马车。']],
+['四 · 众人拾薪','木料追回来了，修堤却还缺人。一个白发船夫认出你的车票：“堤成之日，你便可以回去了。”',['召集商户出资','各家商号带来人手，还送来三十锅热粥。'],['画出分洪图说服县令','县令看懂图纸，调来邻县的工匠。']]]
+const jobs=[
+['药庐 · 采药','替婆婆寻回了山薄荷，她教你辨认叶脉。','坐堂问诊','你认出病人误食的野蘑菇，救下了一家人。'],
+['镖局 · 练刀','把一招起手式练了百遍，手腕终于不再发抖。','护送商队','你从林中鸟鸣听出了埋伏，带队绕过险道。'],
+['西市 · 摆摊','你把碎布做成香囊，赶集的人围了一圈。','主持拍卖','一匹旧锦引来三家竞价，你赚到了第一笔佣金。'],
+['书院 · 抄书','抄到第三页，忽然读懂了先生的批注。','修复古籍','你拼回一张残图，找到了失传的渡口。']]
+function update(){save();render()}
+function act(k){
+let advanced=s.a[k]>=5
+s.e--;s.a[k]++;s.xp+=advanced?18:12;s.m+=advanced?6:3
+s.log.unshift(jobs[k][advanced?3:1]);update()}
+function story(k){
+let t=chapters[s.ch]
+s.path.push(k);s.log.unshift(t[2+k%2][1]);s.xp+=26;s.m+=8;s.a[k]++;s.ch++;update()}
+function rest(){s.day++;s.e=3;s.log.unshift('一夜好眠，体力已恢复。');update()}
+function study(k){s.m-=15;s.a[k]+=2;s.log.unshift('拜访名师，'+stats[k]+' +2。');update()}
+function finish(k){s.end=k?'归途 · 梦醒时分':'此心安处 · 云渡人';s.log.unshift(k?'列车到站。你手里的车票变成了一张博物馆门票，展柜里那本县志上，赫然写着你的名字。':'你把车票折成纸船放进江里。往后的日子，你终于如愿以偿：'+cast[s.i][8]+'。');update()}
+function btn(label,sub,call,off=false){return `<button class="quest" onclick="${call}" ${off?'disabled':''}><b>${label}</b><small>${sub}</small></button>`}
+function render(){
+let c=cast[s.i],t=chapters[s.ch],level=1+Math.floor(s.xp/50),need=3+s.ch,top=s.a.indexOf(Math.max(...s.a))
+$('app').innerHTML=`<div class="bar"><h2>云渡记 <span class="seal">卷一</span></h2><span>云渡历 · 第 ${s.day} 日</span><span id="save">${available?'本机自动存档':'存档不可用，请勿关闭'}</span><button onclick="select(s.i)">重选角色</button></div>
+<div class="layout"><aside class="paper hero">${portrait(s.i)}<h2>${c[0]}</h2>${c[1]} · Lv.${level}<progress value="${s.xp%50}" max="50"></progress>阅历 ${s.xp%50}/50 · ${s.m} 两<div class="stats">${stats.map((n,k)=>'<span>'+n+' '+s.a[k]+'</span>').join('')}</div>体力 ${'●'.repeat(s.e)+'○'.repeat(3-s.e)}<br>${s.end?'': '<button onclick="rest()">歇息至次日</button>'}</aside>
+<section class="paper"><small>主线奇遇 · ${s.ch}/4</small>
+${s.end?`<h2>${s.end}</h2><p class="story">${s.log[0]}</p><p>云渡人记住了你的${stats[top]}，赠你「${['杏林春暖','仗剑江湖','富甲一方','笔落惊风'][top]}」的称号。</p><button class="go" onclick="select(s.i)">再入一梦</button>`:t?`<h2>${t[0]}</h2><p class="story">${t[1]}</p>${[0,1].map(x=>{let k=(s.ch%2)*2+x;return btn(t[x+2][0],stats[k]+' '+s.a[k]+'/'+need+' · 奖励 26 阅历、8 两、'+stats[k]+' +1','story('+k+')',s.a[k]<need)}).join('')}`:`<h2>终章 · 最后一班渡船</h2><p class="story">洪峰越过堤岸外的石碑，城里的灯火一盏也没有熄灭。${s.path[0]===0?'当初获救的孩子把一串糖葫芦塞进你手里。':'那名黑衣人摘下面罩，竟是另一个时空的你。'}江心响起熟悉的地铁报站声。</p>${btn('留在云渡',c[8],'finish(0)')+btn('登上渡船','回到现代，寻找云渡的痕迹','finish(1)')}`}
+${s.end?'':`<div class="log"><b>城中历练</b> · 每次消耗 1 体力，技能达到 5 解锁高级委托${s.e?'':'<p style="color:brown">体力用尽，点「歇息至次日」即可恢复。</p>'}</div><div class="stats">${jobs.map((j,k)=>btn(s.a[k]>=5?j[2]:j[0],stats[k]+' +1 · '+(s.a[k]>=5?'18 阅历 · 6 两':'12 阅历 · 3 两'),'act('+k+')',!s.e)).join('')}</div><details><summary>拜师学艺 · 15 两提升 2 点技能</summary>${stats.map((n,k)=>btn(n+' +2','花费 15 两','study('+k+')',s.m<15)).join('')}</details>`}
+<div class="log"><b>行旅手记</b><p>${s.log[0]}</p><details><summary>往事回顾</summary>${s.log.slice(1).map(x=>'<p>· '+x+'</p>').join('')}</details></div></section></div>`}
+s?render():select(0)
+</script></html>
